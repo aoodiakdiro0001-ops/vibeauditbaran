@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeAuditBaran - production readiness</title>
+<style>
+  body { margin: 0; padding: 36px 18px; background: #f1f5f9; color: #0f172a;
+         font-family: -apple-system, Segoe UI, Roboto, sans-serif; }
+  .sheet { max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0;
+           border-radius: 16px; padding: 32px 36px; }
+  header { display: flex; justify-content: space-between; align-items: center;
+           gap: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 16px; }
+  .brand span { color: #64748b; font-weight: 400; font-size: 12px; }
+  h1 { font-size: 26px; margin: 22px 0 4px; }
+  h2 { font-size: 17px; margin: 30px 0 10px; border-bottom: 2px solid #e2e8f0;
+       padding-bottom: 6px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .hero { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 8px; }
+  .hero b { font-size: 48px; color: #6366f1; }
+  .hero span { font-size: 18px; color: #94a3b8; }
+  .hero em { margin-left: auto; font-style: normal; font-weight: 700; font-size: 14px;
+             background: #eef2ff; color: #4338ca; border-radius: 999px; padding: 6px 14px; }
+  .cats { display: grid; gap: 8px; margin-top: 14px; }
+  .cat { display: grid; grid-template-columns: 190px 90px 46px 1fr; gap: 10px;
+         align-items: center; border: 1px solid #e2e8f0; border-radius: 10px;
+         padding: 8px 12px; font-size: 13px; background: #f8fafc; }
+  .cat .name { font-weight: 600; }
+  .cat .bar { font-family: ui-monospace, Menlo, monospace; letter-spacing: 1px; }
+  .cat .pts { font-weight: 700; }
+  .filters { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+  .filters button { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px;
+                    padding: 5px 12px; font-size: 12px; cursor: pointer; }
+  .filters button:hover { background: #f1f5f9; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e2e8f0;
+           vertical-align: top; }
+  th { background: #f1f5f9; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .sev { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 10px;
+         font-weight: 700; color: #fff; }
+  .sev.CRITICAL { background: #dc2626; }
+  .sev.HIGH { background: #ea580c; }
+  .sev.MEDIUM { background: #d97706; }
+  .sev.LOW { background: #2563eb; }
+  .snippet { color: #64748b; font-family: ui-monospace, Menlo, monospace; font-size: 11px;
+             margin-top: 3px; word-break: break-word; }
+  footer { margin-top: 30px; font-size: 11px; color: #94a3b8; }
+  @media print { body { background: #fff; padding: 0; }
+    .sheet { border: 0; padding: 0; max-width: none; } .filters { display: none; }
+    tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="brand">VibeAuditBaran <span>v{{VERSION}}</span></div>
+    <div class="muted">{{STAMP}}</div>
+  </header>
+
+  <h1>Production readiness report</h1>
+  <div class="muted">{{PROJECT}}</div>
+  <div class="muted" style="margin-top:6px">{{COUNTS}}</div>
+
+  <div class="hero">
+    <b>{{SCORE}}</b><span>/ {{MAX}}</span><em>{{GRADE}}</em>
+  </div>
+
+  <section class="cats">
+    {{CATEGORY_ROWS}}
+  </section>
+
+  <h2>Findings</h2>
+  <div class="filters">
+    <button data-filter="ALL">All</button>
+    <button data-filter="CRITICAL">Critical</button>
+    <button data-filter="HIGH">High</button>
+    <button data-filter="MEDIUM">Medium</button>
+    <button data-filter="LOW">Low</button>
+  </div>
+  <table>
+    <thead><tr><th>Severity</th><th>Rule</th><th>Where</th><th>What</th></tr></thead>
+    <tbody>
+      {{FINDINGS_ROWS}}
+    </tbody>
+  </table>
+
+  <footer>Generated locally by VibeAuditBaran {{VERSION}} · MIT © 2026 Baran Avisat ·
+  the score is 30 minus weighted findings (5 per category, CRITICAL zeroes a category).</footer>
+</div>
+<script>
+  document.querySelectorAll("[data-filter]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var filter = button.getAttribute("data-filter");
+      document.querySelectorAll("tr[data-sev]").forEach(function (row) {
+        row.style.display = (filter === "ALL" || row.getAttribute("data-sev") === filter)
+          ? "" : "none";
+      });
+    });
+  });
+</script>
+</body>
+</html>
